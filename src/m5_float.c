@@ -197,6 +197,7 @@ void m5_float_setup(void)
 	class_addmethod(m5_float_class, (t_method)m5_float_dsp, gensym("dsp"), A_CANT, 0);
 	class_addmethod(m5_float_class, (t_method)m5_float_cancel, gensym("cancel"), 0);
 	class_addmethod(m5_float_class, (t_method)m5_float_now, gensym("now"), 0);
+	class_addmethod(m5_float_class, (t_method)m5_float_time_set, gensym("time"), A_SYMBOL, 0);
 	
 	class_addfloat(m5_float_class, (t_method)m5_float_float);
 	class_addlist(m5_float_class, m5_float_list);
