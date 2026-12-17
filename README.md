@@ -224,9 +224,31 @@ This creates a cycles object that refers to the `m5_ftc_anchor` object ID'd by `
 	* Alternatively: If you send `count 1 0 24000` to the left input, then the output is `0.5`.
 	* Tip - send the result to an `expr ceil($f1)` object to round up to the mimimum number of looplengths to contain the given duration.
 	
+## Emitting Float Signals at Specific Times (m5_float\~)
 
+`m5_float~` emits a constant stream of floats equal to the last float that was received on its input.  A new float value can be scheduled to be emitted starting at a specific time code.
 
+* Upon creation, it accepts two optional arguments:
 
+	`m5_float~ <symbol>anchor_id <float>init_value` 
+
+	* Provide an `anchor_id` symbol as the first argument to associate it with a time anchor of the same name.
+	* Providing an `init_value` will cause it to output that value until it receives a different one on its input. The default value is 0.
+	
+* A single input float message will cause `m5_float~` to immeditely begin streaming the given value to its output.
+* A list of four input float messages will be interpreted as:
+	* An ftc time.
+	* The next value to stream at the given ftc time.
+	
+	E.g. an `m5_float~` object streaming out `0` receives `1 0 48000 7` on its input. This will cause it to stream `0` until ftc time `1 0 48000` is reached, then it will start streaming `7`.
+	
+	* Submitting a time code in "the past" will cause the given output value to jump immediately in the next audio block to the new value.
+	
+	* Submitting a new time code and/or value while one is pending will cancel the pending change.
+		
+* Send a `time anchor_id` message to attach a time anchor after object initialization. (Replace `anchor_id` with the name of the desired time anchor.)
+* Send a `cancel` message to cancel any upcoming scheduled changes for the output value.
+* Send a `now` message to make the next scheduled change happen immediately. 
 
 
 
